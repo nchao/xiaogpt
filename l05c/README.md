@@ -52,3 +52,15 @@ docker exec xiaogpt /app/.venv/bin/python -m asyncio pstree 1
 ```
 
 主循环空闲时应停在 `Queue.get` 或 `sleep`；停在 `edge_tts ... receive` 说明 TTS 卡住了。
+
+## 群晖上用 git
+
+群晖没有原生 git，`l05c/tools/nas-git.sh` 借运行镜像里的 git 执行，SSH 经本机 mihomo 代理（`127.0.0.1:7890`）连 GitHub：
+
+```sh
+ln -s "$PWD/l05c/tools/nas-git.sh" ~/bin/git
+ssh-keygen -t ed25519 -N "" -f ~/.ssh/xiaogpt_deploy   # 公钥加到仓库 Settings → Deploy keys，勾选 Allow write access
+git pull && ./l05c/start.sh                              # 改完代码重启生效
+```
+
+`~/.ssh/known_hosts` 需要有 github.com 的主机公钥，可从 `https://api.github.com/meta` 的 `ssh_keys` 获取。
