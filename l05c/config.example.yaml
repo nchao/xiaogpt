@@ -1,0 +1,32 @@
+# 小爱音箱 Play 增强版（L05C）配置模板
+# 复制到配置目录（默认 /volume1/docker/xiaogpt/config.yaml）后填写，不要提交到 git
+hardware: L05C
+# 小米账号（手机号）和密码；setup.sh 会交互式替换这三个占位符
+account: "填小米手机号"
+password: "填小米密码"
+# 设备 DID，用 `miservice list` 获取
+mi_did: ""
+use_command: false       # miio 老接口被撤回(-127 client withdraw)；主回答走本地 TTS 推流
+mute_xiaoai: true        # 打断小爱自己的回答
+verbose: false
+
+# 阿里云百炼 OpenAI 兼容接口。2026-12 实测 deepseek-v4.1-flash 推理与速度综合最好
+model: "openai:deepseek-v4.1-flash"
+api_key: "填百炼APIKey"
+api_base: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+api_format: chat
+prompt: "你是家里的语音助手，像家人聊天一样用口语回答，50字以内，一两句话说清楚。不要用列表、markdown和表情符号"
+keyword:
+  - "请问"
+change_prompt_keyword:
+  - "更改提示词"
+start_conversation: "开始持续对话"
+end_conversation: "结束持续对话"
+stream: false        # 收齐整段回答合成单个音频，避免多个 REPLACE_ALL 互相打断
+gpt_options:
+  extra_body:
+    enable_search: true      # 百炼联网搜索，能答当日新闻/天气
+    enable_thinking: false   # 关深度思考，避免回答变慢
+tts: edge                # L05C 的小爱播报被封，改为本机合成语音后推给音箱播放
+tts_options:
+  voice: zh-CN-XiaoxiaoNeural
