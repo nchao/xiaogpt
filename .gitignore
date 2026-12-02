@@ -144,4 +144,4 @@ xiao_config.yaml
 l05c/.env
 config.yaml
 .mi.token
-!l05c/*.sh
+!l05c/**/*.sh
